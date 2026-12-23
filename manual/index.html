@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Como funciona · Combinado</title>
+<meta name="description" content="Mini manual do app Combinado para pais: PIN, área dos pais, quadro do dia e o que vem em breve.">
+<link rel="canonical" href="https://combinado.betorpf.com.br/manual/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+  @font-face { font-family: "Fraunces"; src: url("/fonts/fraunces-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+  /* Claro: tema Manhã de Sol do app. Escuro: Noite Estrelada. O laranja --accent é só decoração e fundo de selo; texto de link usa --link. */
+  :root { color-scheme: light dark; --bg:#FFF7E8; --surface:#FFFFFF; --text:#2B2118; --muted:#665646; --link:#964507; --accent:#E8761C; --on-accent:#2B2118; --line:#E6D3B5; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#151A30; --surface:#222A47; --text:#F4F1FF; --muted:#BFBAD9; --link:#FFC94A; --accent:#FFC94A; --on-accent:#1B1A2E; --line:#3C456B; }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body { margin:0; background:var(--bg); color:var(--text); overflow-wrap: break-word;
+         font: 1.0625rem/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .page { max-width: 760px; margin: 0 auto; padding: 32px 22px 56px; }
+  a { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+  a:focus-visible, main:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; border-radius: 3px; }
+  main:focus { outline: none; }
+  .skip { position: absolute; left: -9999px; }
+  .skip:focus { left: 16px; top: 12px; background: var(--surface); padding: 10px 16px; z-index: 1; }
+  .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 20px;
+         border-bottom: 3px solid var(--accent); padding-bottom: 12px; margin-bottom: 30px; }
+  .top nav { display: flex; flex-wrap: wrap; gap: 0 20px; }
+  .top a { display: inline-flex; align-items: center; min-height: 44px; }
+  .top a[aria-current="page"] { font-weight: 700; text-decoration-thickness: 3px; }
+  footer a, .links a, .toc a { display: inline-block; min-height: 28px; padding: 2px 0; }
+  .brand { gap: 10px; font: 700 1.75rem/1.2 "Fraunces", Georgia, "Times New Roman", serif; }
+  .top a.brand { color: inherit; text-decoration: none; }
+  h1, h2, h3 { font-family: "Fraunces", Georgia, "Times New Roman", serif; line-height: 1.25; }
+  h1 { font-size: 2rem; margin: 0 0 8px; }
+  h2 { font-size: 1.35rem; margin: 38px 0 8px; }
+  h3 { font-size: 1.1rem; margin: 24px 0 6px; }
+  .meta { color: var(--muted); margin: 0 0 28px; }
+  .summary { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+             border-radius: 10px; padding: 18px 20px; margin: 0 0 32px; }
+  .summary p { margin: 0; }
+  .summary p + p { margin-top: 10px; }
+  ul, ol { padding-left: 22px; }
+  li { margin: 6px 0; }
+  .links { list-style: none; padding: 0; }
+  footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: .9375rem; }
+  .badge { display: inline-block; white-space: nowrap; vertical-align: middle; border: 2px solid transparent; border-radius: 999px;
+           padding: 1px 10px; font: 700 .8125rem/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .now { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .soon { border-style: dashed; border-color: var(--muted); color: var(--text); }
+  .toc { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 20px; }
+  .toc h2 { margin: 0 0 4px; font-size: 1.1rem; }
+  .toc ul { margin: 0; }
+  table { width: 100%; table-layout: fixed; border-collapse: collapse; background: var(--surface); font-size: .9375rem; line-height: 1.45; }
+  caption { text-align: left; color: var(--muted); margin-bottom: 8px; }
+  th, td { border: 1px solid var(--line); padding: 8px 6px; text-align: left; vertical-align: top; hyphens: auto; }
+  thead th:first-child { width: 36%; }
+  @media print {
+    :root { --bg:#FFF; --surface:#FFF; --text:#000; --muted:#000; --link:#000; --accent:#FFF; --on-accent:#000; --line:#999; color-scheme: light; }
+    .skip, .top nav, .toc { display: none; }
+    .page { max-width: none; padding: 0; }
+    .now { border-color: #000; }
+    h2, h3 { break-after: avoid; }
+    tr { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<div class="page">
+<header class="top"><a class="brand" href="/"><img src="/favicon.svg" alt="" width="36" height="36">Combinado</a><nav aria-label="Páginas do site"><a href="/manual/" aria-current="page">Manual</a><a href="/privacidade/">Privacidade</a></nav></header>
+<main id="main" tabindex="-1">
+<h1>Como funciona o Combinado</h1>
+<p class="meta">Mini manual para pais e responsáveis<br>Atualizado em 23 de dezembro de 2026</p>
+<div class="summary">
+<p><strong>Antes de começar:</strong> o Combinado está em desenvolvimento e ainda não foi publicado. Este manual descreve o app planejado para o lançamento, com um selo em cada parte: <span class="badge now">Já funciona</span> ou <span class="badge soon">Em breve</span>.</p>
+<p>Hoje funcionam a criação do PIN, a entrada na área dos pais e o quadro do dia para uma criança. Ainda <strong>não dá para cadastrar a criança nem a rotina pelo app</strong>; por isso, numa instalação comum, o quadro mostra "Nenhuma criança cadastrada ainda."</p>
+<p>Alguns recursos e limites descritos aqui mudam conforme a versão: veja a tabela <a href="#premium">Free e Premium</a>.</p>
+</div>
+<nav class="toc" aria-labelledby="sumario">
+<h2 id="sumario">Nesta página</h2>
+<ul>
+  <li><a href="#primeira-abertura">Primeira abertura</a></li>
+  <li><a href="#area-dos-pais">Área dos pais</a></li>
+  <li><a href="#quadro">O quadro do dia</a></li>
+  <li><a href="#cadastros">Criança, rotinas e tarefas</a></li>
+  <li><a href="#estrelas">Marcar e ganhar estrelas</a></li>
+  <li><a href="#horarios">Horários e virada do dia</a></li>
+  <li><a href="#recompensas">Recompensas e histórico</a></li>
+  <li><a href="#tablet">Tablet na parede e temas</a></li>
+  <li><a href="#backup">Backup e apagar dados</a></li>
+  <li><a href="#premium">Free e Premium</a></li>
+</ul>
+</nav>
+
+<h2 id="primeira-abertura">Primeira abertura <span class="badge now">Já funciona</span></h2>
+<p>O app pede para você criar um PIN antes de tudo. Faça isso longe das crianças.</p>
+<ol>
+  <li>Resolva a conta de "Só para adultos", escrita por extenso (por exemplo, "Quanto é treze vezes sete?"), e confirme.</li>
+  <li>Crie um PIN de 4 dígitos.</li>
+  <li>Digite o mesmo PIN de novo. Pronto: aparece o quadro do dia.</li>
+</ol>
+
+<h2 id="area-dos-pais">Área dos pais <span class="badge now">Já funciona</span></h2>
+<p>É onde ficam os ajustes. A criança não entra ali sem querer:</p>
+<ol>
+  <li>Segure o <strong>cadeado</strong> por 2 segundos.</li>
+  <li>Resolva a conta.</li>
+  <li>Digite o PIN.</li>
+</ol>
+<p>Se você sair do app, ele volta ao quadro e pede tudo de novo.</p>
+<p><strong>Esqueceu o PIN?</strong> Na tela do PIN, toque em "Esqueci o PIN", acerte três contas seguidas e crie outro. Seus cadastros não são apagados.</p>
+<p><span class="badge soon">Em breve</span> Por enquanto, a área dos pais só mostra o aviso "As configurações chegam nas próximas etapas."</p>
+
+<h2 id="quadro">O quadro do dia <span class="badge now">Já funciona</span></h2>
+<p>É a tela da criança, para uma criança por enquanto. Funciona com o tablet deitado ou em pé e mostra:</p>
+<ul>
+  <li>o relógio grande e a próxima rotina (por exemplo, "Próxima: Noite às 19h30");</li>
+  <li>o nome da criança, um avatar provisório (um círculo com a inicial) e as estrelas do dia;</li>
+  <li>a rotina da hora, com um cartão para cada tarefa: ícone grande e título.</li>
+</ul>
+<p>Você não precisa escolher a rotina: ela aparece sozinha pelo horário. Fora dos horários, o quadro avisa "Nenhuma rotina agora".</p>
+<p><span class="badge soon">Em breve</span> Os cartões ainda não respondem ao toque. Também ficam para depois o quadro com várias crianças e a <strong>rotina em foco</strong>: tocar no avatar e ver uma tarefa por vez em tela cheia, com o botão "Feito!".</p>
+
+<h2 id="cadastros">Criança, rotinas e tarefas <span class="badge soon">Em breve</span></h2>
+<p>Tudo será cadastrado na área dos pais.</p>
+<ul>
+  <li><strong>Criança:</strong> nome ou apelido, cor, aniversário (só dia e mês, se quiser) e um avatar montado com personagem, cor e acessório.</li>
+  <li><strong>Rotina:</strong> nome, período, horário de início e fim e dias da semana (manhã de escola, hora de dormir etc.).</li>
+  <li><strong>Tarefa:</strong> ícone, título, de 0 a 3 estrelas (o comum é 1) e a ordem. No Premium, também uma duração com contador visual.</li>
+  <li><strong>Modelos prontos:</strong> Manhã de escola, Volta da escola, Hora de dormir e Fim de semana, para não começar do zero.</li>
+</ul>
+
+<h2 id="estrelas">Marcar e ganhar estrelas <span class="badge soon">Em breve</span></h2>
+<ul>
+  <li>Um toque no cartão marca a tarefa e dá as estrelas. O cartão ganha um check e o ícone fica mais claro.</li>
+  <li>Tocou sem querer? Tocar de novo em até <strong>10 segundos</strong> desfaz. Depois disso, só os pais desfazem, na área deles.</li>
+  <li>Completar a rotina inteira pode render um bônus (o sugerido é 2 estrelas) e mostra uma comemoração curta, com confete e som.</li>
+  <li>Os pais poderão dar estrelas extras.</li>
+  <li>Não há castigo: estrelas não são tiradas. Elas só saem numa troca por recompensa aprovada por um adulto.</li>
+</ul>
+
+<h2 id="horarios">Horários e virada do dia <span class="badge now">Já funciona</span></h2>
+<ul>
+  <li>A rotina aparece <strong>15 minutos antes</strong> do início e fica até o horário do fim ou até a virada do dia, o que vier primeiro.</li>
+  <li>Se duas rotinas se cruzam, a que já começou vem antes da que ainda vai começar.</li>
+  <li>O dia vira à <strong>meia-noite</strong> e o quadro começa zerado.</li>
+  <li>O app usa a data e a hora do tablet. Confira se estão certas. Se o relógio voltar no tempo, nada é apagado.</li>
+</ul>
+<p><span class="badge soon">Em breve</span> Escolher outra hora para a virada (por exemplo, 3h, para quem dorme tarde) e, depois que a rotina termina, marcar tarefas pela área dos pais.</p>
+
+<h2 id="recompensas">Recompensas e histórico <span class="badge soon">Em breve</span></h2>
+<p>Recursos do Premium.</p>
+<ul>
+  <li>Você cadastra recompensas e quantas estrelas cada uma custa ("escolher o filme", por exemplo).</li>
+  <li>A criança vê quanto falta e toca em "Quero trocar". Um adulto aprova na hora, com o PIN.</li>
+  <li>O histórico mostra as semanas anteriores de cada criança: rotinas completas e estrelas ganhas.</li>
+</ul>
+
+<h2 id="tablet">Tablet na parede e temas <span class="badge soon">Em breve</span></h2>
+<p>Hoje o app usa sempre o tema Manhã de Sol. Estão previstos:</p>
+<ul>
+  <li>tela sempre ligada, horário de funcionamento e escurecimento à noite;</li>
+  <li>tela de descanso, com relógio, data e próxima rotina;</li>
+  <li>outros temas, noite automática e temas de datas comemorativas, que a família liga ou desliga;</li>
+  <li>modo quiosque, para o tablet ficar preso no app (Premium).</li>
+</ul>
+<p>Até lá, a tela apaga conforme o tempo de tela configurado no Android.</p>
+
+<h2 id="backup">Backup e apagar dados <span class="badge soon">Em breve</span></h2>
+<p>Está previsto salvar os cadastros num arquivo (e, no Premium, trazê-los de volta).</p>
+<p><strong>Atenção, isso já vale hoje:</strong> não existe cópia na nuvem. Se você desinstalar o app ou usar "Limpar dados" no Android, tudo é apagado, inclusive o PIN.</p>
+
+<h2 id="premium">Free e Premium <span class="badge soon">Em breve</span></h2>
+<p>O app terá uma versão gratuita, que resolve a rotina de uma criança, e o Premium, em <strong>compra única de R$ 6,99</strong>, sem assinatura. O Premium ainda não está à venda. A compra só poderá ser aberta pela área dos pais.</p>
+<table>
+<caption>O que está planejado para o lançamento</caption>
+<thead><tr><th scope="col">Recurso</th><th scope="col">Free</th><th scope="col">Premium</th></tr></thead>
+<tbody>
+  <tr><th scope="row">Crianças</th><td>1</td><td>até 6</td></tr>
+  <tr><th scope="row">Rotinas</th><td>2 (manhã e noite)</td><td>sem limite, por dia da semana</td></tr>
+  <tr><th scope="row">Tarefas por rotina</th><td>até 8</td><td>sem limite</td></tr>
+  <tr><th scope="row">Ícones</th><td>30</td><td>todos</td></tr>
+  <tr><th scope="row">Avatares</th><td>todos</td><td>todos</td></tr>
+  <tr><th scope="row">Estrelas e comemoração</th><td>sim</td><td>sim</td></tr>
+  <tr><th scope="row">Recompensas e trocas</th><td>não</td><td>sim</td></tr>
+  <tr><th scope="row">Contador visual na tarefa</th><td>não</td><td>sim</td></tr>
+  <tr><th scope="row">Histórico</th><td>só o dia</td><td>semanas anteriores</td></tr>
+  <tr><th scope="row">Temas</th><td>Manhã de Sol, Noite Estrelada e Dia das Crianças</td><td>4 temas, noite automática e datas festivas</td></tr>
+  <tr><th scope="row">Tela ligada e escurecer à noite</th><td>sim</td><td>sim, com horários por dia</td></tr>
+  <tr><th scope="row">Modo quiosque</th><td>não</td><td>sim</td></tr>
+  <tr><th scope="row">Backup em arquivo</th><td>salvar</td><td>salvar e restaurar</td></tr>
+  <tr><th scope="row">Modelos prontos</th><td>2</td><td>4</td></tr>
+</tbody>
+</table>
+
+<h2 id="duvidas">Dúvidas</h2>
+<p>Escreva para <a href="mailto:combinado@betorpf.com.br">combinado@betorpf.com.br</a>. Sobre dados, veja a <a href="/privacidade/">Política de Privacidade</a>.</p>
+</main>
+<footer>Contato: <a href="mailto:combinado@betorpf.com.br">combinado@betorpf.com.br</a><br><a href="/">Página inicial do Combinado</a></footer>
+</div>
+</body>
+</html>

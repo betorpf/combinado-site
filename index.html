@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Combinado: a rotina das crianças</title>
+<meta name="description" content="Combinado é um app para Android, em desenvolvimento, com o quadro de rotina das crianças.">
+<link rel="canonical" href="https://combinado.betorpf.com.br/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+  @font-face { font-family: "Fraunces"; src: url("/fonts/fraunces-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+  /* Claro: tema Manhã de Sol do app. Escuro: Noite Estrelada. O laranja --accent é só decoração e fundo de selo; texto de link usa --link. */
+  :root { color-scheme: light dark; --bg:#FFF7E8; --surface:#FFFFFF; --text:#2B2118; --muted:#665646; --link:#964507; --accent:#E8761C; --on-accent:#2B2118; --line:#E6D3B5; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#151A30; --surface:#222A47; --text:#F4F1FF; --muted:#BFBAD9; --link:#FFC94A; --accent:#FFC94A; --on-accent:#1B1A2E; --line:#3C456B; }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body { margin:0; background:var(--bg); color:var(--text); overflow-wrap: break-word;
+         font: 1.0625rem/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .page { max-width: 760px; margin: 0 auto; padding: 32px 22px 56px; }
+  a { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+  a:focus-visible, main:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; border-radius: 3px; }
+  main:focus { outline: none; }
+  .skip { position: absolute; left: -9999px; }
+  .skip:focus { left: 16px; top: 12px; background: var(--surface); padding: 10px 16px; z-index: 1; }
+  .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 20px;
+         border-bottom: 3px solid var(--accent); padding-bottom: 12px; margin-bottom: 30px; }
+  .top nav { display: flex; flex-wrap: wrap; gap: 0 20px; }
+  .top a { display: inline-flex; align-items: center; min-height: 44px; }
+  .top a[aria-current="page"] { font-weight: 700; text-decoration-thickness: 3px; }
+  footer a, .links a, .toc a { display: inline-block; min-height: 28px; padding: 2px 0; }
+  .brand { gap: 10px; font: 700 1.75rem/1.2 "Fraunces", Georgia, "Times New Roman", serif; }
+  .top a.brand { color: inherit; text-decoration: none; }
+  h1, h2, h3 { font-family: "Fraunces", Georgia, "Times New Roman", serif; line-height: 1.25; }
+  h1 { font-size: 2rem; margin: 0 0 8px; }
+  h2 { font-size: 1.35rem; margin: 38px 0 8px; }
+  h3 { font-size: 1.1rem; margin: 24px 0 6px; }
+  .meta { color: var(--muted); margin: 0 0 28px; }
+  .summary { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+             border-radius: 10px; padding: 18px 20px; margin: 0 0 32px; }
+  .summary p { margin: 0; }
+  .summary p + p { margin-top: 10px; }
+  ul, ol { padding-left: 22px; }
+  li { margin: 6px 0; }
+  .links { list-style: none; padding: 0; }
+  footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: .9375rem; }
+  @media print {
+    :root { --bg:#FFF; --surface:#FFF; --text:#000; --muted:#000; --link:#000; --accent:#FFF; --on-accent:#000; --line:#999; color-scheme: light; }
+    .skip, .top nav, .toc { display: none; }
+    .page { max-width: none; padding: 0; }
+    .now { border-color: #000; }
+    h2, h3 { break-after: avoid; }
+    tr { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<div class="page">
+<header class="top"><a class="brand" href="/" aria-current="page"><img src="/favicon.svg" alt="" width="36" height="36">Combinado</a><nav aria-label="Páginas do site"><a href="/manual/">Manual</a><a href="/privacidade/">Privacidade</a></nav></header>
+<main id="main" tabindex="-1">
+<h1>Combinado: a rotina das crianças</h1>
+<p>Um app para Android que transforma um tablet em quadro de rotina. A criança vê, por ícones, o que há para fazer; a proposta é que ela toque para marcar e ganhe estrelas. Os pais vão configurar tudo numa área protegida.</p>
+<div class="summary"><p><strong>Em desenvolvimento:</strong> o Combinado ainda não foi publicado e parte do que está descrito aqui ainda não existe. O manual indica o que já funciona e o que vem depois.</p></div>
+<p>O app é pensado para funcionar sem internet, sem conta e sem anúncios. O que a família cadastrar fica guardado no aparelho.</p>
+<ul class="links">
+  <li><a href="/manual/">Como funciona: mini manual para pais</a></li>
+  <li><a href="/privacidade/">Política de Privacidade</a></li>
+</ul>
+</main>
+<footer>Contato: <a href="mailto:combinado@betorpf.com.br">combinado@betorpf.com.br</a></footer>
+</div>
+</body>
+</html>

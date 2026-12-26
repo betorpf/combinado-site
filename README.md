@@ -44,18 +44,17 @@ A cada item do `App/PLANO.md`, troque no manual o selo `<span class="badge soon"
 
 | Item do plano | Manual (`manual/index.html`) | Política (`privacidade/index.html`) |
 | --- | --- | --- |
-| 4. Marcar e comemorar | "O quadro do dia" (toque nos cartões), "Marcar e ganhar estrelas" | Item 4: se a biblioteca de som ou `ACCESS_NETWORK_STATE` sair, ajustar a frase |
+| 4. Marcar e comemorar | "O quadro do dia" (toque nos cartões), "Marcar e ganhar estrelas" | Item 4: conferir as permissões |
 | 5. Rotina em foco | "O quadro do dia" (rotina em foco) | |
 | 6. Crianças e avatar | "Criança, rotinas e tarefas"; aviso do topo; avatar provisório | Item 2: conferir os campos pedidos |
 | 7. Rotinas e tarefas | "Criança, rotinas e tarefas"; "Área dos pais" | Item 2 |
-| 8. Temas | "Tablet na parede e temas"; tabela Free x Premium (nomes e quantidade de temas) | |
+| 8. Temas | "Tablet na parede e temas" | |
 | 9. Descanso e tela ligada | "Tablet na parede e temas" | Item 4: conferir se apareceu alguma permissão |
 | 10. Teste no tablet e revisão | Conferir o manual inteiro com o app na mão | |
 | 11. Recompensas e trocas | "Recompensas e histórico" | |
 | 12. Histórico | "Recompensas e histórico" | |
 | 13. Backup | "Backup e apagar dados" | Itens 3 (acesso ao arquivo), 6 (o que o arquivo contém, inclusive se leva o PIN) e 8 (o arquivo salvo não some ao apagar o app) |
-| 14. Voz dos pais | Acrescentar seção e linha na tabela | **Antes** de lançar: microfone, onde o áudio fica, permissão, crianças; subir a versão |
-| 15. Compras | "Free e Premium" | Resumo e itens 4, 5, 8, 9, 10 e 11: trocar o futuro pelo que o app e o pacote realmente fazem e declaram |
+| 14. Voz dos pais | Acrescentar seção | **Antes** de lançar: microfone, onde o áudio fica, permissão, crianças; subir a versão |
 | 16. Ficha da Play | Pôr o link da loja quando existir | Revisar com o formulário de Segurança dos dados, o FAQ de ECA Digital da ANPD e a Política para Famílias |
 | 17. Revisão de release | Tirar os avisos de "em desenvolvimento" das três páginas | Conferir as permissões do APK de release (abaixo); revisar o item 9 |
 
@@ -68,7 +67,7 @@ flutter build apk --release
 <SDK do Android>/build-tools/<versao>/aapt2 dump permissions build/app/outputs/flutter-apk/app-release.apk
 ```
 
-O item 4 da política precisa bater com essa lista. Esperado hoje: `ACCESS_NETWORK_STATE` (vem da biblioteca do `just_audio`) e a permissão interna `...DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` (criada pelo `androidx.core`, só para o próprio app). **Não** pode aparecer `INTERNET` antes das compras.
+O item 4 da política precisa bater com essa lista. Esperado hoje: só a permissão interna `...DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` (criada pelo `androidx.core`, só para o próprio app). A `ACCESS_NETWORK_STATE`, que vem da biblioteca do `just_audio`, é retirada no `AndroidManifest.xml`. **Não** pode aparecer `INTERNET`.
 
 ## Ao mudar a política
 
